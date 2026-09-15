@@ -33,6 +33,27 @@ export interface PurchaseCreditResponse {
   message: string;
 }
 
+export interface RazorpayOrderResponse {
+  orderId: string;
+  amount: number;
+  currency: string;
+  keyId: string;
+  credits: number;
+  amountDisplay: number;
+}
+
+export interface RazorpayVerifyResponse {
+  transactionId: string;
+  razorpayOrderId: string;
+  creditsAdded: number;
+  totalCredits: number;
+  amountPaid: number;
+  currency: string;
+  paymentMethod: string;
+  timestamp: string;
+  message: string;
+}
+
 export interface AuthResponse {
   user: AuthUser;
   token: string;

@@ -10,6 +10,8 @@ import {
   AdminStats,
   UserUsage,
   PurchaseCreditResponse,
+  RazorpayOrderResponse,
+  RazorpayVerifyResponse,
 } from '@/types';
 
 const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5000';
@@ -147,6 +149,42 @@ export const api = {
     const data = await res.json();
     if (!res.ok) {
       throw new Error(data.error || 'Failed to process itinerary credit payment');
+    }
+    return data.data;
+  },
+
+  // Razorpay Payment Gateway
+  async createRazorpayOrder(credits: number = 1): Promise<RazorpayOrderResponse> {
+    const res = await fetch(`${API_BASE_URL}/api/payment/create-order`, {
+      method: 'POST',
+      headers: getHeaders(),
+      credentials: 'include',
+      body: JSON.stringify({ credits }),
+    });
+
+    const data = await res.json();
+    if (!res.ok) {
+      throw new Error(data.error || 'Failed to create payment order');
+    }
+    return data.data;
+  },
+
+  async verifyRazorpayPayment(payload: {
+    razorpay_order_id: string;
+    razorpay_payment_id: string;
+    razorpay_signature: string;
+    credits: number;
+  }): Promise<RazorpayVerifyResponse> {
+    const res = await fetch(`${API_BASE_URL}/api/payment/verify`, {
+      method: 'POST',
+      headers: getHeaders(),
+      credentials: 'include',
+      body: JSON.stringify(payload),
+    });
+
+    const data = await res.json();
+    if (!res.ok) {
+      throw new Error(data.error || 'Payment verification failed');
     }
     return data.data;
   },

@@ -31,6 +31,7 @@ export default function RootLayout({
           href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap"
           rel="stylesheet"
         />
+        <script src="https://checkout.razorpay.com/v1/checkout.js" async></script>
       </head>
       <body className="font-sans antialiased bg-[#06080f] text-slate-100 flex flex-col min-h-screen relative overflow-x-hidden">
         {/* Subtle Ambient Decorative Glowing Spotlights */}
