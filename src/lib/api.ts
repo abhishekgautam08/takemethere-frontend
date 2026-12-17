@@ -74,7 +74,7 @@ export interface GeocodeResult {
 export const api = {
   // Authentication
   async register(payload: RegisterCredentials): Promise<AuthResponse> {
-    const res = await fetch(`${API_BASE_URL}/api/auth/register`, {
+    const res = await fetch('/api/auth/register', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       credentials: 'include',
@@ -89,7 +89,7 @@ export const api = {
   },
 
   async login(payload: LoginCredentials): Promise<AuthResponse> {
-    const res = await fetch(`${API_BASE_URL}/api/auth/login`, {
+    const res = await fetch('/api/auth/login', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       credentials: 'include',
@@ -104,14 +104,14 @@ export const api = {
   },
 
   async logout(): Promise<void> {
-    await fetch(`${API_BASE_URL}/api/auth/logout`, {
+    await fetch('/api/auth/logout', {
       method: 'POST',
       credentials: 'include',
     });
   },
 
   async getMe(): Promise<AuthUser> {
-    const res = await fetch(`${API_BASE_URL}/api/auth/me`, {
+    const res = await fetch('/api/auth/me', {
       headers: getHeaders(),
       credentials: 'include',
       cache: 'no-store',
@@ -125,7 +125,7 @@ export const api = {
   },
 
   async getUsage(): Promise<UserUsage> {
-    const res = await fetch(`${API_BASE_URL}/api/auth/usage`, {
+    const res = await fetch('/api/auth/usage', {
       headers: getHeaders(),
       credentials: 'include',
       cache: 'no-store',
@@ -139,7 +139,7 @@ export const api = {
   },
 
   async purchaseCredit(payload: { credits?: number; paymentMethod?: string }): Promise<PurchaseCreditResponse> {
-    const res = await fetch(`${API_BASE_URL}/api/auth/purchase-credit`, {
+    const res = await fetch('/api/auth/purchase-credit', {
       method: 'POST',
       headers: getHeaders(),
       credentials: 'include',
@@ -155,7 +155,7 @@ export const api = {
 
   // Razorpay Payment Gateway
   async createRazorpayOrder(credits: number = 1): Promise<RazorpayOrderResponse> {
-    const res = await fetch(`${API_BASE_URL}/api/payment/create-order`, {
+    const res = await fetch('/api/payment/create-order', {
       method: 'POST',
       headers: getHeaders(),
       credentials: 'include',
@@ -175,7 +175,7 @@ export const api = {
     razorpay_signature: string;
     credits: number;
   }): Promise<RazorpayVerifyResponse> {
-    const res = await fetch(`${API_BASE_URL}/api/payment/verify`, {
+    const res = await fetch('/api/payment/verify', {
       method: 'POST',
       headers: getHeaders(),
       credentials: 'include',
@@ -190,7 +190,7 @@ export const api = {
   },
 
   async listUsers(): Promise<AdminUserSummary[]> {
-    const res = await fetch(`${API_BASE_URL}/api/auth/users`, {
+    const res = await fetch('/api/auth/users', {
       headers: getHeaders(),
       credentials: 'include',
       cache: 'no-store',
@@ -204,7 +204,7 @@ export const api = {
   },
 
   async getAdminStats(): Promise<AdminStats> {
-    const res = await fetch(`${API_BASE_URL}/api/auth/stats`, {
+    const res = await fetch('/api/auth/stats', {
       headers: getHeaders(),
       credentials: 'include',
       cache: 'no-store',
@@ -236,7 +236,7 @@ export const api = {
       };
     };
   }): Promise<Trip> {
-    const res = await fetch(`${API_BASE_URL}/api/trips`, {
+    const res = await fetch('/api/trips', {
       method: 'POST',
       headers: getHeaders(),
       credentials: 'include',
@@ -253,7 +253,7 @@ export const api = {
   },
 
   async getTrip(tripId: string): Promise<Trip> {
-    const res = await fetch(`${API_BASE_URL}/api/trips/${tripId}`, {
+    const res = await fetch(`/api/trips/${tripId}`, {
       headers: getHeaders(),
       credentials: 'include',
       cache: 'no-store',
@@ -269,7 +269,7 @@ export const api = {
   },
 
   async listTrips(): Promise<Trip[]> {
-    const res = await fetch(`${API_BASE_URL}/api/trips`, {
+    const res = await fetch('/api/trips', {
       headers: getHeaders(),
       credentials: 'include',
       cache: 'no-store',
@@ -285,7 +285,7 @@ export const api = {
   },
 
   async deleteTrip(tripId: string): Promise<boolean> {
-    const res = await fetch(`${API_BASE_URL}/api/trips/${tripId}`, {
+    const res = await fetch(`/api/trips/${tripId}`, {
       method: 'DELETE',
       headers: getHeaders(),
       credentials: 'include',
@@ -295,7 +295,7 @@ export const api = {
   },
 
   async optimizeTrip(tripId: string): Promise<{ trip: Trip; optimization: OptimizationMetrics }> {
-    const res = await fetch(`${API_BASE_URL}/api/trips/${tripId}/optimize`, {
+    const res = await fetch(`/api/trips/${tripId}/optimize`, {
       method: 'POST',
       headers: getHeaders(),
       credentials: 'include',
@@ -317,7 +317,7 @@ export const api = {
     action: 'replace' | 'remove',
     prompt?: string
   ): Promise<Trip> {
-    const res = await fetch(`${API_BASE_URL}/api/trips/${tripId}/modify-activity`, {
+    const res = await fetch(`/api/trips/${tripId}/modify-activity`, {
       method: 'POST',
       headers: getHeaders(),
       credentials: 'include',
